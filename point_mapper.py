@@ -20,6 +20,7 @@ class PointMapper:
             test_x = test_point["x"]
             test_y = test_point["y"]
             for ideal_name in allowed_differences:
+                # Use a small absolute tolerance to handle floating-point rounding differences.
                 matching_rows = self.ideal_data.loc[
                     np.isclose(self.ideal_data["x"], test_x, rtol=0, atol=1e-8)
                 ]

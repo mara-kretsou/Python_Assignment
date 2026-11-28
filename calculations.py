@@ -11,6 +11,7 @@ def calculate_sse(training_values, ideal_values):
 def calculate_allowed_deviation(training_values, ideal_values):
     """Calculates the maximum allowed deviation between training and ideal values."""
     max_difference = (training_values - ideal_values).abs().max()
+    # Apply the task-specific sqrt(2) factor to determine the allowed deviation.
     allowed_deviation = max_difference * (2**0.5)
     return allowed_deviation
 
@@ -37,6 +38,7 @@ def select_closest_matches(matches_table):
     unique_columns = (
         ["test_row_id"] if "test_row_id" in matches_table.columns else ["x", "y"]
     )
+    # Keep the smallest deviation for each test point to avoid duplicate assignments.
     final_matches = sorted_matches.drop_duplicates(subset=unique_columns, keep="first")
     return final_matches
 
