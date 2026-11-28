@@ -22,6 +22,7 @@ class DatabaseManager:
 
     def reset_mapping_table(self):
         """Drop and recreate the mapping table, deleting existing records."""
+        # Remove previous mappings to avoid mixing old and new results.
         self.test_mapping_table.drop(self.engine, checkfirst=True)
         self.metadata.create_all(self.engine)
 

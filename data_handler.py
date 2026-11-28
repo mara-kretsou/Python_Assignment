@@ -31,6 +31,7 @@ class TrainingDataHandler(DataHandler):
         """Checks that all required training columns exist."""
         if self.data is None:
             raise ValueError("Load the CSV before validating columns.")
+        # The SSE calculations require x-values and all four training functions.
         required_columns = ["x", "y1", "y2", "y3", "y4"]
 
         for column in required_columns:

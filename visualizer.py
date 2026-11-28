@@ -31,6 +31,7 @@ def create_function_plots(
         y_min = min(training_data[training_name].min(), ideal_data[ideal_name].min())
         y_max = max(training_data[training_name].max(), ideal_data[ideal_name].max())
 
+        # Adding padding to the y-axis so the plotted functions remain clearly visible.
         padding = max((y_max - y_min) * 0.1, 1.0)
 
         plot = figure(
