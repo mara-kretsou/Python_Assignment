@@ -46,6 +46,21 @@ class TestDataHandler(DataHandler):
 
     __test__ = False
 
+    def load_data(self):
+        """Read CSV one row at a time into a DataFrame."""
+        try:
+            self.data = pd.concat(
+                pd.read_csv(self.filename, chunksize=1),
+                ignore_index=True
+            )
+        except FileNotFoundError as error:
+            raise FileNotFoundError(
+                f"CSV file not found: {self.filename}"
+            ) from error
+
+        return self.data
+
+
     def validate_columns(self):
         """Check that the test data contains x and y columns."""
         if self.data is None:
