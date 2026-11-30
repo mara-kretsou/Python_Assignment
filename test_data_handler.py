@@ -47,12 +47,15 @@ def test_load_ideal_data(sample_csv_files):
 
 
 def test_load_test_data(sample_csv_files):
-    """Tests loading test data from a temporary CSV."""
-    handler = DataHandler(sample_csv_files["test"])
+    """Tests loading test CSV data using one-row chuncks."""
+    handler = TestDataHandler(sample_csv_files["test"])
     data = handler.load_data()
+    handler.validate_columns()
 
     assert len(data) == 2
-    assert len(data.columns) == 2
+    assert list(data.columns) == ["x","y"]
+    assert data["x"].tolist() == [0, 1]
+    assert data["y"].tolist() == [1, 2]
 
 
 def test_missing_file():
